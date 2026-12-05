@@ -1,0 +1,177 @@
+/* 1. Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Variáveis de cores sólidas do briefing */
+:root {
+  --cor-primaria: #4E342E;   /* Marrom-escuro */
+  --cor-secundaria: #33691E; /* Verde-musgo */
+  --cor-fundo: #FFFFFF;
+  --cor-texto: #222222;
+}
+
+/* 3. Configurações gerais */
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.7;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 4. Cabeçalho e Navegação */
+.cabecalho {
+  background-color: var(--cor-primaria);
+  color: #FFFFFF;
+  padding: 24px 0;
+  margin-bottom: 32px;
+}
+
+.lema {
+  font-style: italic;
+  margin-top: 4px;
+  opacity: 0.95;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.menu a {
+  color: #FFFFFF;
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+/* 5. Layout Assimétrico (Flexbox) */
+.layout-assimétrico {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.coluna-principal {
+  flex: 2;
+}
+
+.secao {
+  margin-bottom: 32px;
+}
+
+.secao h2 {
+  margin-bottom: 12px;
+  color: var(--cor-primaria);
+}
+
+.secao p {
+  margin-bottom: 12px;
+}
+
+.lista-acervo {
+  margin-left: 20px;
+  margin-top: 8px;
+}
+
+.lista-acervo li {
+  margin-bottom: 8px;
+}
+
+/* 6. Barra Lateral */
+.barra-lateral {
+  flex: 1;
+  border: 2px solid var(--cor-secundaria);
+  padding: 20px;
+}
+
+.barra-lateral h2 {
+  color: var(--cor-secundaria);
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.barra-lateral p {
+  margin-bottom: 8px;
+}
+
+.barra-lateral hr {
+  border: none;
+  border-top: 1px solid var(--cor-secundaria);
+  margin: 18px 0;
+}
+
+.barra-lateral address {
+  font-style: normal;
+}
+
+/* 7. Rodapé */
+.rodape {
+  background-color: var(--cor-primaria);
+  color: #FFFFFF;
+  text-align: center;
+  padding: 16px 0;
+  margin-top: 32px;
+}
+
+/* 8. Responsividade básica */
+@media (max-width: 768px) {
+  .layout-assimétrico {
+    flex-direction: column;
+  }
+
+  .coluna-principal,
+  .barra-lateral {
+    width: 100%;
+  }
+}
+
+/* Caixinhas das Categorias do Acervo */
+.grade-acervo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 colunas em telas maiores */
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.card-categoria {
+  background-color: var(--cor-fundo);
+  border: 1px solid #DCDCDC;
+  border-top: 4px solid var(--cor-secundaria);
+  padding: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-categoria:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
+}
+
+.card-categoria h3 {
+  color: var(--cor-primaria);
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.card-categoria p {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 768px) {
+  .grade-acervo {
+    grid-template-columns: 1fr; /* 1 coluna no celular */
+  }
+}
